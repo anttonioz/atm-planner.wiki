@@ -15,14 +15,14 @@ A continuación unos ejemplos SQL para mantenimiento de nuestra base de datos.
 
 **1. Tabla de cajeros "atms"**
 
-_Ejemplo: Pasar todos los ATMs de producción a stock_
+_Ejemplo: Cambiar el estado de producción a stock de aquellos que estaban en stock_
 
     UPDATE atms
     SET atm_state_id = 2
     WHERE atm_state_id = 1
     
 
-_Ejemplo: Pasar de stock a producción el cajero con número de serie '1522FDC38485'_
+_Ejemplo: Cambiar el estado a producción del cajero con número de serie '1522FDC38485'_
 
     `
     UPDATE atms
