@@ -19,24 +19,30 @@ A continuación unos ejemplos SQL para mantenimiento de nuestra base de datos.
 
 _Ejemplo: Cambiar el estado de producción a stock de aquellos que estaban en stock_
 
-    UPDATE atms
-    SET atm_state_id = 2
-    WHERE atm_state_id = 1
-    
+
+```sql
+UPDATE atms
+SET atm_state_id = 2
+WHERE atm_state_id = 1
+```    
 
 _Ejemplo: Cambiar el estado a producción del cajero con número de serie '1522FDC38485'_
 
-    UPDATE atms
-    SET atm_state_id = 1
-    WHERE serial_number = '1522FDC38485'
+```sql
+UPDATE atms
+SET atm_state_id = 1
+WHERE serial_number = '1522FDC38485'
+```
 
 **2. Tabla de cabecera de requimiernto "requirements"**
 
 _Ejemplo: Consulta todos los datos de la tabla_
 
-    SELECT *
-    FROM
-    requirements
+```sql
+SELECT *
+FROM
+requirements
+```
 
 **3. Tabla de usuarios "users"**
 
@@ -47,9 +53,11 @@ Los usuarios estan relacionados con las siguientes tablas:
 
 _Ejemplo: Consulta todos los datos de los usuarios_
 
-    SELECT *
-    FROM
-    users
+```sql
+SELECT *
+FROM
+users
+```
 
 ## Consultas de reportes
 
@@ -67,18 +75,19 @@ Tablas involucradas
 
 _Ejemplo: Genera un resumen con datos del solicitante del requerimiento, estado, nota de requerimiento, fecha de solicitud y nota sobre el cajero_
 
-    SELECT
+```sql
+SELECT
     R.id,
     (SELECT U.name || ' ' || U.last_name FROM users U WHERE U.id = R.user_id) AS Solicitante,
     (SELECT RS.name FROM requirement_states RS WHERE RS.id = R.requirement_state_id) AS Estado,
     R.description AS[Nota requerimiento],
     R.request_date AS [Fecha solicitud],
     RD.description AS [Nota de cajero]
-    FROM
+FROM
     requirements R,
     requirement_details RD
-    WHERE
+WHERE
     R.id = RD.requirement_id
-    ORDER BY
+ORDER BY
     R.request_date ASC
-
+```
