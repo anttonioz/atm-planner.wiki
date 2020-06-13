@@ -53,5 +53,5 @@ _Ejemplo: Consulta todos los datos de los usuarios_
     `
     SELECT *
     FROM
-    requirements
+    users
     `
