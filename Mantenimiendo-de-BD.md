@@ -22,7 +22,7 @@
     - stock: 2
     - dañado: 3
 
-    Ejemplo: Pasar todos los ATMs de producción a stock
+    Ejemplo: Pasar de stock a producción el cajero con número de serie '1522FDC38485'
 
     `
     UPDATE atms
