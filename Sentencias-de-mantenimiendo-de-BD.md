@@ -9,9 +9,9 @@ Antes de las sentencias, es necesarios saber los siguientes datos:
 - 2 = stock
 - 3 = dañado
 
-<br>
+
 A continuación unos ejemplos SQL para mantenimiento de nuestra base de datos.
-<br>
+<br/>
 
 **1. Tabla de cajeros "atms"**
 
@@ -24,11 +24,9 @@ _Ejemplo: Cambiar el estado de producción a stock de aquellos que estaban en st
 
 _Ejemplo: Cambiar el estado a producción del cajero con número de serie '1522FDC38485'_
 
-    `
     UPDATE atms
     SET atm_state_id = 1
     WHERE serial_number = '1522FDC38485'
-    `
 
 **2. Tabla de cabecera de requimiernto "requirements"**
 
